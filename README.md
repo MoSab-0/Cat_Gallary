@@ -1,50 +1,59 @@
-# React + TypeScript + Vite
+# 🐱 Cat Gallary
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to **Cat Gallary**! A clean, responsive React application that brings you endless joy through random cat pictures and detailed information about different cat breeds.
 
-Currently, two official plugins are available:
+## 🌟 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Check out the live hosted application here: **[Cat Gallary Live Demo](https://MoSab-0.github.io/Cat_Gallary/)**
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Random Cat Generator:** Instantly fetch and display a high-quality random cat image.
+- **Dynamic Gallery:** Browse through a beautiful grid of cat images. Hover over the images for a smooth, polished interaction effect.
+- **Detailed Views:** Click on any cat in the gallery to view its full details (such as Breed, Temperament, Origin, Description, and Life Span).
+- **Clean UI:** Styled with a minimalistic, clean, and accessible design.
 
-- Configure the top-level `parserOptions` property like this:
+## 🛠️ Tech Stack
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+- **Framework:** React + TypeScript (Scaffolded with Vite)
+- **State Management:** Redux Toolkit & RTK Query (for clean API data fetching)
+- **Routing:** React Router DOM (HashRouter)
+- **Styling:** Styled-Components
+- **Deployment:** GitHub Pages
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## 🚀 Getting Started Locally
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+To run this project on your local machine, follow these simple steps:
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/MoSab-0/Cat_Gallary.git
+   ```
+
+2. **Navigate to the project directory:**
+   ```bash
+   cd Cat_Gallary
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open in browser:**
+   Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
+
+## 📡 API Reference
+
+This project is powered by [The Cat API](https://thecatapi.com/). 
+It uses the public endpoints for fetching random cat images and breed details.
