@@ -4,37 +4,55 @@ import { useNavigate } from 'react-router-dom';
 import { useGetGalleryCatsQuery } from '../store/api/catApi';
 
 const PageContainer = styled.div`
-  padding: 2rem;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+`;
+
+const Title = styled.h2`
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  &::before, &::after {
+    content: '🐾';
+    font-size: 1.8rem;
+  }
 `;
 
 const GalleryGrid = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
 `;
 
 const ImageCard = styled.div`
-  width: 200px;
-  height: 200px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  aspect-ratio: 1;
+  border: 3px solid var(--secondary-color);
+  border-radius: 20px;
   cursor: pointer;
-  background-color: #eee;
+  background-color: var(--card-bg);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-    border-color: #aaa;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(255, 182, 193, 0.5);
+    border-color: var(--primary-color);
   }
 
   img {
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
   }
 
   &:hover img {
-    transform: scale(1.05);
+    transform: scale(1.1);
   }
 `;
 
@@ -42,6 +60,19 @@ const CatImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+`;
+
+const LoadingText = styled.p`
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  animation: bounce 1s infinite;
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 `;
 
 export const GalleryPage: React.FC = () => {
@@ -54,10 +85,10 @@ export const GalleryPage: React.FC = () => {
 
   return (
     <PageContainer>
-      <h2>Cat Gallery</h2>
+      <Title>Purr-fect Gallery</Title>
       
-      {isLoading && <p>Loading gallery...</p>}
-      {error && <p>Failed to load gallery.</p>}
+      {isLoading && <LoadingText>Gathering the clowder... 🐈🐈‍⬛</LoadingText>}
+      {error && <p style={{ textAlign: 'center' }}>Failed to load gallery.</p>}
       
       <GalleryGrid>
         {data && data.map((cat) => (
